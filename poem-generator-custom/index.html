@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Poem Generator</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&family=Shadows+Into+Light&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="light serif">
+  <header class="hero">
+    <div class="container">
+      <h1 class="title">Poem generator</h1>
+      <p class="tagline">Create beautiful poems on any topic in seconds.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <form id="poem-form" class="card">
+      <label class="input-wrap" for="topic">
+        <input id="topic" name="topic" type="text" placeholder="Enter the topic of the poem" autocomplete="off" />
+        <small class="hint">e.g., flower, Paris, cheese</small>
+      </label>
+
+      <div class="controls">
+        <div class="selects">
+          <label><span>Style</span>
+            <select id="style">
+              <option value="gentle">Gentle</option>
+              <option value="romantic">Romantic</option>
+              <option value="witty">Witty</option>
+              <option value="haiku">Haiku</option>
+              <option value="sonnet">Sonnet-ish</option>
+            </select>
+          </label>
+          <label><span>Rhyme</span>
+            <select id="rhyme">
+              <option value="abab">ABAB</option>
+              <option value="aabb">AABB</option>
+              <option value="free">Free verse</option>
+            </select>
+          </label>
+          <label><span>Length</span>
+            <select id="length">
+              <option value="short">Short</option>
+              <option value="medium" selected>Medium</option>
+              <option value="long">Long</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div class="customization">
+        <label><span>Theme</span>
+          <select id="theme">
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+            <option value="lavender">Lavender</option>
+          </select>
+        </label>
+        <label><span>Font</span>
+          <select id="font">
+            <option value="serif">Serif</option>
+            <option value="sans">Sans</option>
+            <option value="handwriting">Handwriting</option>
+          </select>
+        </label>
+        <label><span>Lines</span>
+          <input type="range" id="lines" min="3" max="16" value="8" />
+          <output id="linesVal">8</output>
+        </label>
+        <label class="toggle">
+          <input type="checkbox" id="signature" checked />
+          <span>Include signature</span>
+        </label>
+      </div>
+
+      <button id="generate" class="button" type="submit">
+        <span class="btn-label">Generate Poem</span>
+        <span class="spinner" aria-hidden="true"></span>
+      </button>
+    </form>
+
+    <section class="output card">
+      <div class="toolbar">
+        <strong>Poem</strong>
+        <div class="tools">
+          <button id="copyBtn" class="link-btn" type="button">Copy</button>
+          <button id="downloadBtn" class="link-btn" type="button">Download</button>
+        </div>
+      </div>
+      <pre id="poem" class="poem" aria-live="polite"></pre>
+    </section>
+  </main>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
